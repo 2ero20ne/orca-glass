@@ -39,7 +39,7 @@ Run `sh scripts/doctor.sh` again until only optional items remain.
 
 ## 2. Configure (optional)
 
-`bridge/config.json` holds the reply templates, agent list and first-prompt templates. Put machine-specific settings in `bridge/config.local.json` (not committed), for example Orca folder workspaces that are not git repos:
+`bridge/config.json` holds the reply templates, agent list and first-prompt templates. Put machine-specific settings in `bridge/config.local.json` (not committed). `"lang": "ko"` (or `ja` / `en`) fixes the language of reply templates, prompts and voice recognition regardless of the app language. Orca folder workspaces that are not git repos go here too:
 
 ```json
 { "workspaces": [{ "id": "folder:<id from `orca terminal list --json`>", "name": "my-folder" }] }

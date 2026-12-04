@@ -56,7 +56,9 @@ const L = {
     dialog: '확인 대화상자가 열려 있습니다', notReady: '에이전트가 준비되지 않았습니다',
   },
 };
-const langOf = (q) => (['ja', 'ko'].includes(q.get('lang')) ? q.get('lang') : 'en');
+// config.local.json の lang で言語を固定できる(アプリの表示は英語のまま、返信と音声だけ韓国語にする等)
+if (config.lang != null && !Object.hasOwn(L, config.lang)) throw new Error(`config lang must be one of: ${Object.keys(L).join(', ')}`);
+const langOf = (q) => config.lang ?? (['ja', 'ko'].includes(q.get('lang')) ? q.get('lang') : 'en');
 const msg = (lang, key, ...a) => L[lang][key].replace(/\{(\d)\}/g, (_, i) => a[i]);
 // config の文言は文字列か { ja, en, ko }
 const pick = (v, lang) => (typeof v === 'string' ? v : v[lang] ?? v.en ?? v.ja);
