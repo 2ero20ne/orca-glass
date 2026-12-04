@@ -4,66 +4,78 @@
     {
       "label": {
         "ja": "1 (はい)",
-        "en": "1 (Yes)"
+        "en": "1 (Yes)",
+        "ko": "1 (예)"
       },
       "text": {
         "ja": "1",
-        "en": "1"
+        "en": "1",
+        "ko": "1"
       },
       "enter": false
     },
     {
       "label": {
         "ja": "2 (はい・今後は確認なし)",
-        "en": "2 (Yes, don't ask again)"
+        "en": "2 (Yes, don't ask again)",
+        "ko": "2 (예, 다시 묻지 않음)"
       },
       "text": {
         "ja": "2",
-        "en": "2"
+        "en": "2",
+        "ko": "2"
       },
       "enter": false
     },
     {
       "label": {
         "ja": "3 (いいえ)",
-        "en": "3 (No)"
+        "en": "3 (No)",
+        "ko": "3 (아니요)"
       },
       "text": {
         "ja": "3",
-        "en": "3"
+        "en": "3",
+        "ko": "3"
       },
       "enter": false
     },
     {
       "label": {
         "ja": "続けて",
-        "en": "Continue"
+        "en": "Continue",
+        "ko": "계속"
       },
       "text": {
         "ja": "続けて",
-        "en": "Continue"
+        "en": "Continue",
+        "ko": "계속해"
       },
       "enter": true
     },
     {
       "label": {
         "ja": "OK、進めて",
-        "en": "OK, go ahead"
+        "en": "OK, go ahead",
+        "ko": "OK, 진행"
       },
       "text": {
         "ja": "OK、その方針で進めて",
-        "en": "OK, go ahead with that plan"
+        "en": "OK, go ahead with that plan",
+        "ko": "좋아, 그 방향으로 진행해"
       },
       "enter": true
     },
     {
       "label": {
         "ja": "状況を3行で",
-        "en": "Status in 3 lines"
+        "en": "Status in 3 lines",
+        "ko": "3줄로 현황"
       },
       "text": {
         "ja": "今の状況を3行で教えて",
-        "en": "Summarize the current status in 3 lines"
+        "en": "Summarize the current status in 3 lines",
+        "ko": "지금 상황을 3줄로 알려줘"
       },
       "enter": true
     }
@@ -91,31 +103,37 @@
     {
       "label": {
         "ja": "指示なしで起動",
-        "en": "Start without a prompt"
+        "en": "Start without a prompt",
+        "ko": "지시 없이 시작"
       },
       "text": {
         "ja": "",
-        "en": ""
+        "en": "",
+        "ko": ""
       }
     },
     {
       "label": {
         "ja": "テストを回して報告",
-        "en": "Run tests and report"
+        "en": "Run tests and report",
+        "ko": "테스트 실행 후 보고"
       },
       "text": {
         "ja": "テストを実行して、結果を3行で報告して",
-        "en": "Run the tests and report the results in 3 lines"
+        "en": "Run the tests and report the results in 3 lines",
+        "ko": "테스트를 실행하고 결과를 3줄로 보고해 줘"
       }
     },
     {
       "label": {
         "ja": "変更点を要約",
-        "en": "Summarize changes"
+        "en": "Summarize changes",
+        "ko": "변경 사항 요약"
       },
       "text": {
         "ja": "git status と直近の差分を確認して、変更点を3行で要約して",
-        "en": "Check git status and the recent diff, and summarize the changes in 3 lines"
+        "en": "Check git status and the recent diff, and summarize the changes in 3 lines",
+        "ko": "git status와 최근 diff를 확인하고 변경 사항을 3줄로 요약해 줘"
       }
     }
   ]

@@ -38,6 +38,23 @@ const content = {
     heard: 'Looks good, go ahead with that plan',
     week: 'week',
   },
+  ko: {
+    threads: [
+      ['demo-1', '인증 미들웨어 정리', 'claude', 'idle'],
+      ['demo-2', 'CI의 불안정한 테스트 수정', 'codex', 'busy'],
+      ['demo-3', '릴리스 노트 초안', 'claude', 'idle'],
+    ],
+    texts: {
+      'demo-1':
+        '세션 검증을 한 곳으로 모았습니다.\n- 만료된 토큰은 401을 반환합니다\n- 관리 화면 경로에도 같은 검증을 적용했습니다\n\n테스트 42개가 모두 통과했습니다. 이대로 커밋할까요?\n1. 예\n2. 아니요, diff를 보여 주세요',
+      'demo-2': '타임아웃 원인을 조사하고 있습니다.\n병렬 실행 때 테스트들이 같은 포트를 썼습니다. 그래서 테스트마다 빈 포트를 쓰도록 바꾸고 있습니다.',
+      'demo-3': 'v2.3.0 릴리스 노트 초안을 썼습니다.\n- 새 기능: CSV 내보내기\n- 수정: 날짜 표시 어긋남\n\n공개하기 전에 문구를 확인해 주세요.',
+    },
+    replies: ['1 (예)', '2 (예, 다시 묻지 않음)', '3 (아니요)', '계속', 'OK, 진행', '3줄로 현황'],
+    prompts: ['지시 없이 시작', '테스트 실행 후 보고', '변경 사항 요약'],
+    heard: '좋아요, 그 방향으로 진행해 주세요',
+    week: '주',
+  },
 } as const;
 
 export function demoCall(lang: Lang, method: string, path: string, body: unknown): unknown {

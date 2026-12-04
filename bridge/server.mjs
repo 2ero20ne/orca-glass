@@ -38,7 +38,7 @@ async function installed(cmd) {
   }
 }
 
-// アプリから届く ?lang= に合わせた文言(日本語・英語)
+// アプリから届く ?lang= に合わせた文言(日本語・英語・韓国語)
 const L = {
   ja: {
     unknownUsage: '使用量不明', unavailable: '使用不可', weekLimit: '週上限 ({0})', sessionLimit: '5h上限 ({0})',
@@ -50,10 +50,15 @@ const L = {
     week: 'week', notInstalled: 'not installed', noMenu: 'No choice menu on screen',
     dialog: 'a confirmation dialog is open', notReady: 'the agent did not become ready',
   },
+  ko: {
+    unknownUsage: '사용량 알 수 없음', unavailable: '사용 불가', weekLimit: '주간 한도 ({0})', sessionLimit: '5시간 한도 ({0})',
+    week: '주', notInstalled: '설치 안 됨', noMenu: '화면에 선택지가 없습니다',
+    dialog: '확인 대화상자가 열려 있습니다', notReady: '에이전트가 준비되지 않았습니다',
+  },
 };
-const langOf = (q) => (q.get('lang') === 'ja' ? 'ja' : 'en');
+const langOf = (q) => (['ja', 'ko'].includes(q.get('lang')) ? q.get('lang') : 'en');
 const msg = (lang, key, ...a) => L[lang][key].replace(/\{(\d)\}/g, (_, i) => a[i]);
-// config の文言は文字列か { ja, en }
+// config の文言は文字列か { ja, en, ko }
 const pick = (v, lang) => (typeof v === 'string' ? v : v[lang] ?? v.en ?? v.ja);
 
 function limitSummary(rl, lang) {

@@ -61,7 +61,7 @@ Explain to the user, in one short paragraph, what is now exposed: a random `*.tr
 npm run pair
 ```
 
-This copies a pairing code (`eho1.…`) to the clipboard. Tell the user: open Orca Glass in the Even app on the phone, paste the code into 接続コード / Pairing code, and tap save. With Universal Clipboard the Mac clipboard is available on the iPhone.
+This copies a pairing code (`eho1.…`) to the clipboard. Tell the user: open Orca Glass in the Even app on the phone, paste the code into 接続コード / Pairing code / 연결 코드, and tap save. With Universal Clipboard the Mac clipboard is available on the iPhone.
 
 Do not print the pairing code in chat unless the clipboard copy failed; it contains the token.
 
