@@ -1,5 +1,5 @@
-// 表示文言(日本語・英語)。G2 のフォントは絵文字を出せないので記号・文字だけで書く
-export type Lang = 'ja' | 'en';
+// 表示文言(日本語・英語・韓国語)。G2 のフォントは絵文字を出せないので記号・文字だけで書く
+export type Lang = 'ja' | 'en' | 'ko';
 
 const dict = {
   ja: {
@@ -109,6 +109,59 @@ const dict = {
     tryDemo: 'Try the demo (no Mac needed)',
     viaDemo: 'demo (sample data)',
   },
+  ko: {
+    error: '오류: {0}',
+    homeTitle: 'Orca  ●입력 대기 {0} / {1}',
+    newSession: '＋ 새 세션',
+    usage: '◇ 사용량',
+    replyTitle: '답장 → {0}',
+    voice: '[음성] 말로 답장',
+    sent: '보냄: {0}',
+    failed: '실패 {0}',
+    transcribing: '받아쓰는 중…',
+    processing: '{0}초 분량의 음성을 Mac에서 처리하고 있습니다',
+    voiceTitle: '음성 입력',
+    notHeard: '알아듣지 못했습니다',
+    confirmSend: '클릭=보내기 / 더블=취소',
+    recording: '● 녹음 중 {0}초',
+    recordingHint: '다 말했으면 클릭\n더블클릭하면 취소',
+    micFailed: '마이크를 시작하지 못했습니다',
+    usageTitle: '사용량',
+    weekly: '주',
+    noInfo: '정보 없음',
+    unavailable: '사용 불가: {0}',
+    newTitle: '새 세션',
+    step1: '새 세션 1/4 작업 위치',
+    step2: '새 세션 2/4 에이전트 ({0})',
+    step3: '새 세션 3/4 모델 ({0})',
+    step4: '새 세션 4/4 첫 지시',
+    launch: '▶ 시작',
+    cancel: '취소',
+    launching: '시작하는 중…',
+    waitingAgent: '에이전트가 준비되기를 기다리고 있습니다(최대 60초)',
+    launched: '시작했습니다',
+    launchedNotSent: '시작했지만 지시는 보내지 않았습니다({0})',
+    notPairedDiag: '설정 안 됨: 연결 코드를 붙여 넣고 저장하세요',
+    notPaired: '휴대폰에서 Orca Glass를 열고\n연결 코드를 설정하세요\n\n(Mac 쪽 준비가 필요합니다)',
+    noRelay: '알림판에서 Mac의 접속 주소를 찾지 못했습니다(Mac의 터널이 멈췄을 수 있습니다)',
+    viaCode: '연결 코드',
+    diagOk: 'OK {0}ms\n방식: {1}\n접속 주소: {2}\n스레드 {3}개',
+    diagNg: 'NG {0}\n방식: {1}\n접속 주소: {2}',
+    offlineTitle: 'Mac에 연결할 수 없습니다',
+    offline: 'Mac에서 중계 서버와 터널이 실행 중인지 확인하세요\n\n{0}\n\n클릭하면 다시 연결합니다',
+    badCode: 'NG 연결 코드 형식이 다릅니다(eho1.로 시작하는 한 줄)',
+    pageIntro: 'G2에서 Mac의 <a href="https://github.com/stablyai/orca">Orca</a> 에이전트를 보고, 답장하고, 시작하는 앱입니다. <b>Mac 쪽 준비가 필요합니다.</b>',
+    setupTitle: '시작하기(Mac 쪽 준비)',
+    setupSteps: '<li>Mac에 Orca를 설치합니다</li><li>Mac의 에이전트(Claude Code 등)에 "Orca Glass 세팅해 줘"라고 요청합니다(스킬: <a href="https://github.com/2ero20ne/orca-glass">github.com/2ero20ne/orca-glass</a>)</li><li>마지막에 나오는 "연결 코드"를 아래 칸에 붙여 넣고 저장합니다</li>',
+    opsTitle: '글래스 조작',
+    opsList: '<li>위아래 스와이프: 선택 / 클릭: 열기 / 더블클릭: 뒤로</li><li>●입력 대기 ◌작업 중. 스레드를 열고 클릭하면 답장 메뉴가 나옵니다</li><li>[음성] 말로 답장: 말하고 클릭 → 글자를 확인하고 클릭하면 보냅니다</li><li>＋ 새 세션: 작업 위치, 에이전트, 모델, 첫 지시를 골라 시작합니다</li>',
+    codeLabel: '연결 코드(Mac에서 <code>npm run pair</code>를 실행하고 붙여 넣기)',
+    langLabel: '언어',
+    save: '저장하고 다시 연결',
+    diagLabel: '진단',
+    tryDemo: '데모 체험(Mac 없이)',
+    viaDemo: '데모(가상 데이터)',
+  },
 } satisfies Record<Lang, Record<string, string>>;
 
 export type Key = keyof typeof dict.ja;
@@ -116,8 +169,9 @@ export type Key = keyof typeof dict.ja;
 let lang: Lang = 'en';
 
 export function detectLang(pref: string): Lang {
-  if (pref === 'ja' || pref === 'en') return pref;
-  return navigator.language?.toLowerCase().startsWith('ja') ? 'ja' : 'en';
+  if (pref === 'ja' || pref === 'en' || pref === 'ko') return pref;
+  const nav = navigator.language?.toLowerCase() ?? '';
+  return nav.startsWith('ja') ? 'ja' : nav.startsWith('ko') ? 'ko' : 'en';
 }
 
 export function setLang(l: Lang) {

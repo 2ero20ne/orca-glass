@@ -39,7 +39,7 @@ Run `sh scripts/doctor.sh` again until only optional items remain.
 
 ## 2. Configure (optional)
 
-`bridge/config.json` holds the reply templates, agent list and first-prompt templates. Put machine-specific settings in `bridge/config.local.json` (not committed), for example Orca folder workspaces that are not git repos:
+`bridge/config.json` holds the reply templates, agent list and first-prompt templates. Put machine-specific settings in `bridge/config.local.json` (not committed). `"lang": "ko"` (or `ja` / `en`) fixes the language of reply templates, prompts and voice recognition regardless of the app language. Orca folder workspaces that are not git repos go here too:
 
 ```json
 { "workspaces": [{ "id": "folder:<id from `orca terminal list --json`>", "name": "my-folder" }] }
@@ -61,7 +61,7 @@ Explain to the user, in one short paragraph, what is now exposed: a random `*.tr
 npm run pair
 ```
 
-This copies a pairing code (`eho1.…`) to the clipboard. Tell the user: open Orca Glass in the Even app on the phone, paste the code into 接続コード / Pairing code, and tap save. With Universal Clipboard the Mac clipboard is available on the iPhone.
+This copies a pairing code (`eho1.…`) to the clipboard. Tell the user: open Orca Glass in the Even app on the phone, paste the code into 接続コード / Pairing code / 연결 코드, and tap save. With Universal Clipboard the Mac clipboard is available on the iPhone.
 
 Do not print the pairing code in chat unless the clipboard copy failed; it contains the token.
 
